@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace HDNET\Calendarize\Command;
 
+use HDNET\Calendarize\Domain\Model\Event;
 use HDNET\Calendarize\Domain\Repository\EventRepository;
 use HDNET\Calendarize\Domain\Repository\RawIndexRepository;
 use HDNET\Calendarize\Event\CleanupEvent;
@@ -125,7 +126,11 @@ class CleanupCommandController extends Command
                 $io->warning('Event with UID ' . (int)$event['foreign_uid'] . ' could not be loaded and is skipped.');
                 continue;
             }
+            if ($model instanceof Event && $model->isProtected()) {
+                continue;
+            }
             $this->processEvent($repository, $model, $mode);
+
         }
         $io->text('Events processed.');
 

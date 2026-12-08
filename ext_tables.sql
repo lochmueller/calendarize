@@ -46,7 +46,8 @@ CREATE TABLE `tx_calendarize_domain_model_event`
     `downloads`        int(11)              NOT NULL DEFAULT 0,
     `import_id`        varchar(150)                  DEFAULT NULL,
     `categories`       int(10) unsigned     NOT NULL DEFAULT 0,
-    `calendarize`      tinytext                      DEFAULT NULL
+    `calendarize`      tinytext                      DEFAULT NULL,
+    `protected`        tinyint(1) unsigned DEFAULT '0' NOT NULL
 ) ENGINE = InnoDB;
 
 CREATE TABLE `tx_calendarize_domain_model_index`
