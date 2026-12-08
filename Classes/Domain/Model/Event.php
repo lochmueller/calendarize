@@ -36,6 +36,8 @@ class Event extends AbstractModel implements FeedInterface, SpeakingUrlInterface
 
     protected string $organizerLink = '';
 
+    protected bool $protected = false;
+
     /**
      * Images.
      *
@@ -470,5 +472,15 @@ class Event extends AbstractModel implements FeedInterface, SpeakingUrlInterface
     public function setSlug(string $slug): void
     {
         $this->slug = $slug;
+    }
+
+    public function isProtected(): bool
+    {
+        return $this->protected;
+    }
+
+    public function setProtected(bool $protected): void
+    {
+        $this->protected = $protected;
     }
 }

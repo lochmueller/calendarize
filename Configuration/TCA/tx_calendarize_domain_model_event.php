@@ -73,6 +73,13 @@ return [
                 'type' => 'check',
             ],
         ],
+        'protected' => [
+            'exclude' => true,
+            'label' => 'LLL:EXT:calendarize/Resources/Private/Language/locallang.xlf:tx_calendarize_domain_model_event.protected',
+            'config' => [
+                'type' => 'check',
+            ],
+        ],
         'starttime' => [
             'exclude' => true,
             'label' => 'LLL:EXT:core/Resources/Private/Language/locallang_general.xlf:LGL.starttime',
@@ -241,7 +248,7 @@ return [
         ],
         'access' => [
             'label' => 'LLL:EXT:frontend/Resources/Private/Language/locallang_tca.xlf:pages.palettes.access',
-            'showitem' => 'starttime, endtime, --linebreak--, hidden, editlock, --linebreak--, fe_group',
+            'showitem' => 'starttime, endtime, --linebreak--, hidden, editlock, --linebreak--,protected, --linebreak--, fe_group',
         ],
         'location' => [
             'showitem' => 'location,location_link',
