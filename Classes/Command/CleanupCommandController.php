@@ -130,7 +130,6 @@ class CleanupCommandController extends Command
                 continue;
             }
             $this->processEvent($repository, $model, $mode);
-
         }
         $io->text('Events processed.');
 

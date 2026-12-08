@@ -5,14 +5,14 @@ namespace HDNET\Calendarize\Tests\Unit\Service;
 use HDNET\Calendarize\Domain\Model\Configuration;
 use HDNET\Calendarize\Domain\Model\ConfigurationInterface;
 use HDNET\Calendarize\Ical\VObjectEventAdapter;
-use Sabre\VObject\Reader;
-use TYPO3\CMS\Extbase\Persistence\ObjectStorage;
 use HDNET\Calendarize\Service\EventConfigurationService;
 use HDNET\Calendarize\Tests\Unit\AbstractUnitTestCase;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Psr\Log\NullLogger;
+use Sabre\VObject\Reader;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
+use TYPO3\CMS\Extbase\Persistence\ObjectStorage;
 
 class EventConfigurationServiceTest extends AbstractUnitTestCase
 {

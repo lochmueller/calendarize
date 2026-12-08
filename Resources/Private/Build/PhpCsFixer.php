@@ -18,6 +18,7 @@ $config = new PhpCsFixer\Config();
 
 return $config
     ->setRiskyAllowed(true)
+    ->setUnsupportedPhpVersionAllowed(true)
     ->setRules([
         '@DoctrineAnnotation' => true,
         '@PER-CS2.0' => true,
