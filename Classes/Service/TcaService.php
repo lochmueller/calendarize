@@ -246,11 +246,11 @@ class TcaService extends AbstractService
         if ($row['all_day']) {
             $title .= ' ' . TranslateUtility::get('tx_calendarize_domain_model_index.all_day');
         } elseif ($row['start_time']) {
-            $title .= ' <br />' . BackendUtility::time(($row['start_time'] instanceof \DateTimeImmutable ? $row['start_time']->getTimestamp() : $row['start_time']) % DateTimeUtility::SECONDS_DAY, false);
+            $title .= ' <br />' . $this->formatConfigurationTime($row['start_time']);
             if ($row['open_end_time']) {
                 $title .= ' - ' . TranslateUtility::get('open_end');
             } else {
-                $title .= ' - ' . BackendUtility::time(($row['end_time'] instanceof \DateTimeImmutable ? $row['end_time']->getTimestamp() : $row['end_time']) % DateTimeUtility::SECONDS_DAY, false);
+                $title .= ' - ' . $this->formatConfigurationTime($row['end_time']);
             }
         }
         if ($row['frequency'] && ConfigurationInterface::FREQUENCY_NONE !== $row['frequency']) {
@@ -258,5 +258,18 @@ class TcaService extends AbstractService
         }
 
         return $title;
+    }
+
+    /**
+     * Format a time field of the configuration: seconds since midnight from the
+     * database, or a \DateTimeInterface in local time from the FormEngine (TYPO3 14).
+     */
+    protected function formatConfigurationTime(\DateTimeInterface|int|string|null $time): string
+    {
+        if ($time instanceof \DateTimeInterface) {
+            return $time->format('H:i');
+        }
+
+        return BackendUtility::time((int)$time % DateTimeUtility::SECONDS_DAY, false);
     }
 }
