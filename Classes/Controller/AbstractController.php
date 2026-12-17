@@ -14,6 +14,8 @@ use HDNET\Calendarize\Property\TypeConverter\AbstractBookingRequest;
 use HDNET\Calendarize\Service\PluginConfigurationService;
 use HDNET\Calendarize\Utility\DateTimeUtility;
 use Psr\Http\Message\ResponseInterface;
+use TYPO3\CMS\Core\Cache\CacheDataCollectorInterface;
+use TYPO3\CMS\Core\Cache\CacheTag;
 use TYPO3\CMS\Core\Crypto\HashService;
 use TYPO3\CMS\Core\Http\PropagateResponseException;
 use TYPO3\CMS\Core\Type\ContextualFeedbackSeverity;
@@ -312,7 +314,14 @@ abstract class AbstractController extends ActionController
      */
     protected function addCacheTags(array $tags): void
     {
-        $this->request->getAttribute('frontend.controller')?->addCacheTags($tags);
+        $cacheDataCollector = $this->request->getAttribute('frontend.cache.collector');
+        if (!$cacheDataCollector instanceof CacheDataCollectorInterface) {
+            return;
+        }
+        $cacheDataCollector->addCacheTags(...array_map(
+            static fn(string $tag): CacheTag => new CacheTag($tag),
+            $tags,
+        ));
     }
 
     protected function isDateOutOfTypoScriptConfiguration(\DateTime $dateTime): bool
